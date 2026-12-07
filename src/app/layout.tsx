@@ -3,6 +3,8 @@ import { Anton, Archivo, Caveat, Archivo_Black } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/blog";
 import { cldUrl } from "@/lib/cloudinary";
+import GoogleTag from "@/components/GoogleTag";
+import CookieBanner from "@/components/CookieBanner";
 
 // Web-loaded Arial Black equivalent — Arial Black is a system font that isn't
 // present everywhere, so the poster headings/nav could fall back to a thinner
@@ -415,7 +417,15 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://use.typekit.net/pev2vne.css" />
       </head>
       <body className="min-h-full">
+        {/* Cookie banner first in <body> so keyboard and screen-reader users
+            reach it before the page, not after it. It's fixed-position, so
+            this doesn't move it on screen. Here rather than in page.tsx so it
+            covers every route, /privacy included. */}
+        <CookieBanner />
         {children}
+        {/* GA4. Loads nothing until the visitor accepts analytics on the
+            banner. */}
+        <GoogleTag />
         {/* Structured data — rendered as script tags so Google can parse
             the restaurant entity (opening hours, address, social profiles),
             the WebSite identity, and the FAQ block (eligible for "People

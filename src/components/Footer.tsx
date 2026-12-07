@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cldUrl } from "@/lib/cloudinary";
 
@@ -412,6 +413,13 @@ export default function Footer() {
         >
           info@mgnhw.com
         </a>
+        <Link
+          href="/privacy"
+          prefetch={false}
+          className="-mr-[0.25em] mt-1 text-[10px] font-semibold uppercase tracking-[0.25em] opacity-75 transition-opacity hover:opacity-50 sm:text-xs"
+        >
+          Privacy
+        </Link>
         <span
           aria-hidden
           className="mt-3 h-px w-10 bg-current opacity-40"
