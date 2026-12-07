@@ -234,10 +234,11 @@ export default function FocusMode() {
     };
   }, []);
 
-  // Hits the /api/cafe-reply Next.js route which proxies to Anthropic with
-  // the @cafe_mama_sons persona. The route falls back to a canned reply if
-  // ANTHROPIC_API_KEY isn't set or the API call fails, so the UX still works
-  // without config.
+  // Hits the /api/cafe-reply Next.js route. It answers from the local cafe
+  // brain (menu, prices, hours) first; only a comment it doesn't recognise
+  // goes to a hosted model with the @cafe_mama_sons persona — Groq, then
+  // Gemini, then Anthropic — and if none is configured or all fail it uses
+  // the brain's warm default, so the UX still works without config.
   // Client-side fallback pool — if /api/cafe-reply times out or errors on
   // Cloudflare (missing API keys, cold-start), we still hand back a warm,
   // varied reply so the thread doesn't look broken with a repeating canned
@@ -1105,9 +1106,9 @@ export default function FocusMode() {
                 ))}
               </ul>
 
-              {/* Compose row — submit posts the user's comment to local state
-                  (kept in localStorage, so only this browser sees it) and
-                  queues a Cafe Mama reply after a short randomised delay. */}
+              {/* Compose row — submit adds the user's comment to React state
+                  only (nothing is saved, so it's gone on reload) and queues a
+                  Cafe Mama reply after a short randomised delay. */}
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
