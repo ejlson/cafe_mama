@@ -23,12 +23,12 @@ declare global {
 }
 
 // Expire the first-party GA cookies (_ga and _ga_<id>) on withdrawal. They
-// may have been written with no domain or on the registrable domain (with or
-// without www), so clear every variant; a mismatched one is a no-op.
+// may have been written with no domain or on the widest domain gtag could set
+// (the host or any parent of it), so clear every variant; a mismatched one is a no-op.
 function clearGaCookies() {
   const names = ["_ga", `_ga_${GA_ID.replace(/^G-/, "")}`];
-  const host = window.location.hostname;
-  const domains = [host, host.replace(/^www\./, "")];
+  const parts = window.location.hostname.split(".");
+  const domains = parts.slice(0, -1).map((_, i) => parts.slice(i).join("."));
   for (const name of names) {
     document.cookie = `${name}=; Max-Age=0; path=/`;
     for (const d of domains) {

@@ -48,7 +48,7 @@ pills) and withdrawal to be as easy as giving (so the control on /privacy).
 - Withdrawal (Turn off on /privacy, or a changed record from another tab):
   `analytics_storage: denied`, `window["ga-disable-G-L85S7GQELC"] = true`,
   and `_ga` / `_ga_L85S7GQELC` are expired (no domain, then
-  `domain=.<hostname>` and `domain=.<hostname without www.>`). A re-grant in
+  `domain=.` + the hostname and each parent domain). A re-grant in
   the same page load only updates consent; it never calls `config` again, so
   it adds no page view.
 - `CookieBanner` is the first thing in `<body>` in `src/app/layout.tsx`

@@ -162,9 +162,10 @@ export default function PrivacyPage() {
           Google Analytics is run by Google LLC, which may process this data in
           the United States. For UK visitors, that transfer is covered by the
           UK&rsquo;s data bridge with the US and Google&rsquo;s standard
-          contractual clauses. Google keeps the analytics data for no longer
-          than 14 months (the longest Google Analytics allows), after which
-          it&rsquo;s deleted.
+          contractual clauses. Google Analytics keeps the detailed,
+          visitor-level data for no longer than 14 months and then deletes
+          it; after that only totals with no individual visitor in them
+          remain in our reports.
         </P>
         <P>
           <strong>Our lawful basis for analytics is your consent</strong>, and
