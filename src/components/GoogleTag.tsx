@@ -62,7 +62,10 @@ export default function GoogleTag() {
     w[`ga-disable-${GA_ID}`] = !analyticsOn;
     if (!analyticsOn) {
       window.gtag?.("consent", "update", { analytics_storage: "denied" });
-      clearGaCookies();
+      // Only after a real "no". Until storage has been read (the first render
+      // after hydration) consent is unknown, and clearing then would wipe a
+      // consenting visitor's _ga on every page load.
+      if (consent?.analytics === false) clearGaCookies();
       return;
     }
     if (typeof window.gtag !== "function") {
@@ -89,7 +92,7 @@ export default function GoogleTag() {
     } else {
       window.gtag("consent", "update", { analytics_storage: "granted" });
     }
-  }, [analyticsOn]);
+  }, [analyticsOn, consent]);
 
   if (!analyticsOn) return null;
 
